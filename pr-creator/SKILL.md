@@ -123,4 +123,6 @@ Then, leaving out what does not apply:
 1. Check every number, name, path and claim against the diff and the evidence. Remove what you can't back.
 2. Show the user the title and the description, and list the "Not done" items.
 3. After a yes, open it with `gh pr create --body-file` or `glab mr create`, as a draft if they want one.
-4. Read it back from the host to confirm nothing was cut or changed, and give the link.
+4. Read it back from the host to confirm nothing was cut or changed, look at the page if you can, and give
+   the link. After an edit, check that it was saved: `gh pr edit` can fail with only a warning about classic
+   projects. If so, use `gh api -X PATCH repos/<owner>/<repo>/pulls/<number> -F body=@<file>`.
