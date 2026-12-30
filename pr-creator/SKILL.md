@@ -40,7 +40,7 @@ its contribution rules, or most of its recent merged PRs. A checklist alone does
   - Changes, implementation, notes for reviewers → "What it touches"
   - Testing, test plan, risks → "How do we know it is safe?"
   - A part with no matching heading goes under the closest one, with its name in bold. Add no new
-    top-level headings. The agent section stays folded at the very end.
+    top-level headings. The agent section stays folded at the end, above the link to this skill.
   - Answer every heading. Write "Not applicable" and why, instead of deleting one.
   - If its rules forbid something here or set a length, its rules win.
 - **It has none:** use the layout below, and add its checklist where shown.
@@ -90,7 +90,11 @@ say when they do. Then the issue link.>
 <See step 4>
 
 </details>
+
+<sub>Description written with [pr-creator](https://github.com/MajidBabaeifar/skills/tree/master/pr-creator)</sub>
 ````
+
+The last line, the link to this skill, stays in every description, also in the repository's own layout.
 
 **What it does** describes behaviour, not files. Name what stays the same if a reader might worry about it.
 
@@ -130,13 +134,17 @@ Then, leaving out what does not apply:
 - **Decisions:** the choice, the alternatives and why they lost.
 - **Evidence:** the exact commands, their results, the platform and the version tested.
 - **Not verified:** each gap, with the check that would close it.
-- **Where to look first:** the riskiest lines, as `path:line`.
+- **Where to look first:** the riskiest lines, as `path:line`, linked to the real diff.
 
 ## 5. Show it, then open it
 
 1. Check every number, name, path and claim against the diff and the evidence. Remove what you can't back.
 2. Show the user the title and the description, and list the "Not done" items.
 3. After a yes, open it with `gh pr create --body-file` or `glab mr create`, as a draft if they want one.
-4. Read it back from the host to confirm nothing was cut or changed, look at the page if you can, and give
+4. Turn the file names above each pseudocode block into links to the real diff
+   ([how](references/pseudo-diff.md#links-to-the-real-diff)). They need the PR's number, so this comes after
+   opening. It is part of the text the user approved and needs no second yes. For a PR that already exists,
+   include the links in what you show. Update them whenever a later push moves the lines.
+5. Read it back from the host to confirm nothing was cut or changed, look at the page if you can, and give
    the link. After an edit, check that it was saved: `gh pr edit` can fail with only a warning about classic
    projects. If so, use `gh api -X PATCH repos/<owner>/<repo>/pulls/<number> -F body=@<file>`.
