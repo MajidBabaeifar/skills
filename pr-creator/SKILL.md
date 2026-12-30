@@ -27,11 +27,25 @@ review the change. An agent gets its own folded section at the bottom.
 - Find out why it exists: the issue, the ticket, the commits, or the user. If you can't tell, ask.
 - Collect the evidence: tests in the diff, existing tests that cover it, results you saw, measurements.
 - Read the repository's PR template and contribution rules. Always follow its rules, such as disclosing
-  AI use, sign-off, title format and required checklists. If its layout differs from the one below, show
-  the user the difference and ask which to use.
+  AI use, sign-off, title format and required checklists. Note whether it has a layout of its own (step 2).
 - Find out when users get the change: on merge, or only after a release, a deploy or a version bump.
 
 ## 2. Write the description
+
+**Whose layout?** The repository's own wins. Only headings to fill in count as a layout, from its template,
+its contribution rules, or most of its recent merged PRs. A checklist alone does not.
+
+- **It has one:** keep its headings, their order and its wording, and put the parts below where they fit:
+  - Summary, description, motivation → "What it does" and its visual
+  - Changes, implementation, notes for reviewers → "What it touches"
+  - Testing, test plan, risks → "How do we know it is safe?"
+  - A part with no matching heading goes under the closest one, with its name in bold. Add no new
+    top-level headings. The agent section stays folded at the very end.
+  - Answer every heading. Write "Not applicable" and why, instead of deleting one.
+  - If its rules forbid something here or set a length, its rules win.
+- **It has none:** use the layout below, and add its checklist where shown.
+
+When you show the description, say which layout you used and where it came from.
 
 Use this order. Keep the part a human sees under 700 words, and well under for a small change. That
 counts pseudocode and scenarios, but not the repository's checklist. If it is longer, shorten it first,
